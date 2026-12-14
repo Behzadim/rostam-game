@@ -1,0 +1,36 @@
+[1mdiff --git a/src/App.jsx b/src/App.jsx[m
+[1mindex 55247d7..b0fbae3 100644[m
+[1m--- a/src/App.jsx[m
+[1m+++ b/src/App.jsx[m
+[36m@@ -7,23 +7,19 @@[m [mimport 'bootstrap/dist/css/bootstrap.min.css';[m
+ import './styles/App.css';[m
+ [m
+ export default function App() {[m
+[31m-  const hasHydrated = useGameStore((state) => state._hasHydrated);[m
+   const gameStage = useGameStore((state) => state.gameStage);[m
+[31m-  const isMuted = useGameStore((state) => state.settings?.isMuted ?? false);[m
+[31m-[m
+[31m-  // تا زمانی که سیو از حافظه موبایل کامل لود نشده، روی صفحه لودینگ بمان[m
+[31m-  const effectiveStage = !hasHydrated ? 'LOADING' : gameStage;[m
+ [m
+   const handleStartAudio = () => {[m
+[31m-    if (hasHydrated && !isMuted && effectiveStage !== 'PLAYING') {[m
+[32m+[m[32m    if (gameStage !== 'PLAYING') {[m[41m[m
+       initAndPlayMusic();[m
+     }[m
+   };[m
+[32m+[m[41m[m
+   return ([m
+[31m-    <div onPointerDown={handleStartAudio}>[m
+[31m-      {effectiveStage === 'LOADING' && <LoadingScreen />}[m
+[31m-      {effectiveStage === 'MENU' && <MainMenu />}[m
+[31m-      {effectiveStage === 'PLAYING' && <PhaserGame />}[m
+[32m+[m[32m    <div onClick={handleStartAudio} onTouchStart={handleStartAudio}>[m[41m[m
+[32m+[m[32m      {gameStage === 'LOADING' && <LoadingScreen />}[m[41m[m
+[32m+[m[32m      {gameStage === 'MENU' && <MainMenu />}[m[41m[m
+[32m+[m[32m      {gameStage === 'PLAYING' && <PhaserGame />}[m[41m[m
+     </div>[m
+   );[m
+[31m-}[m
+\ No newline at end of file[m
+[32m+[m[32m}[m[41m[m
