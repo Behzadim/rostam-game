@@ -79,13 +79,17 @@ To create a production build:
 npm run build
 ```
 
-## 👨‍💻 Developer
+## 👨‍💻 Developers
 
-**M.Beh (Behzadim)**
-
-Full-Stack Developer
-
+**M.Beh (Behzadim)** — Full-Stack Developer  
 GitHub: [@Behzadim](https://github.com/Behzadim)
+
+**Farzad Rezaee** — Game Developer  
+GitHub: [@farzadrezaee06](https://github.com/farzadrezaee06)
+
+---
+
+*Developed collaboratively with passion and creativity.*
 
 ---
 
