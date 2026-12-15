@@ -1,6 +1,5 @@
 /* =====================================================
-   ۰) توکن‌ها و مقیاس
-   هر ۱۲۸۰×۷۲۰ طرح مرجع = ۱۰۰٪ صفحه (--u)
+   ۰) توکن‌ها و مقیاس (مرجع ۱۲۸۰×۷۲۰)
    ===================================================== */
 :root {
   --gold: #d4af37;
@@ -10,6 +9,11 @@
   --br: #9a7440;
   --br-hi: #d7b06a;
   --tile-text: #ffea9f;
+  --panel: linear-gradient(
+    180deg,
+    rgba(62, 43, 28, 0.94),
+    rgba(19, 11, 8, 0.96)
+  );
 
   --sh-safe-t: env(safe-area-inset-top, 0px);
   --sh-safe-b: env(safe-area-inset-bottom, 0px);
@@ -18,6 +22,12 @@
 
   --u: min(calc(100vw / 1280), calc(100vh / 720));
   --btn-transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+
+  --khan-lock-badge: clamp(32px, 9vw, 46px);
+  --khan-lock-font: clamp(0.6rem, 2.3vw, 0.74rem);
+  --khan-pill-font: clamp(0.62rem, 2.3vw, 0.76rem);
+  --khan-arrow-size: clamp(24px, 6.5vw, 32px);
+  --khan-dot-size: clamp(6px, 1.7vw, 8px);
 }
 
 @supports (height: 100dvh) {
@@ -92,9 +102,13 @@
   position: relative;
   width: min(94vw, 560px);
   aspect-ratio: 2172 / 724;
-  background: url('../assets/images/profail.png') center / 100% 100% no-repeat;
+  background: url("../assets/images/profail.png") center / 100% 100% no-repeat;
   container-type: inline-size;
   direction: ltr;
+}
+
+.player-avatar {
+  display: none;
 }
 
 .player-info,
@@ -113,7 +127,9 @@
   line-height: 1;
   font-weight: 700;
   color: #e9c46a;
-  text-shadow: 0 1px 2px #000, 0 0 6px rgba(255, 190, 70, 0.5);
+  text-shadow:
+    0 1px 2px #000,
+    0 0 6px rgba(255, 190, 70, 0.5);
 }
 
 .player-level {
@@ -127,7 +143,9 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   color: #ffd36a;
-  text-shadow: 0 2px 3px #000, 0 0 10px rgba(255, 180, 40, 0.6);
+  text-shadow:
+    0 2px 3px #000,
+    0 0 10px rgba(255, 180, 40, 0.6);
 }
 
 .player-xp-bar {
@@ -148,7 +166,7 @@
   transition: width 0.4s ease;
 }
 
-/* ---------- عنوان بازی (عکس) ---------- */
+/* ---------- عنوان بازی ---------- */
 .game-title-block {
   position: relative;
   z-index: 3;
@@ -216,7 +234,8 @@
 }
 
 @media (hover: hover) {
-  .main-menu-container :is(.nav-tile, .sub-action-btn, .battle-start-btn):hover {
+  .main-menu-container
+    :is(.nav-tile, .sub-action-btn, .battle-start-btn):hover {
     transform: translateY(-2px);
     filter: brightness(1.1) drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));
   }
@@ -306,7 +325,9 @@
   background: radial-gradient(circle at 50% 30%, #4a3322, #150b07);
   border: 1.5px solid var(--br-hi);
   border-radius: 50%;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .main-menu-container .shahnameh-icon-btn svg {
@@ -339,12 +360,16 @@
   animation: notif-pulse 1.6s ease-in-out infinite;
 }
 
+.main-menu-container .side-menu .nav-tile .notif-dot {
+  top: 4px;
+  right: 6px;
+}
+
 @keyframes notif-pulse {
   0%,
   100% {
     transform: scale(1);
   }
-
   50% {
     transform: scale(1.25);
   }
@@ -360,10 +385,16 @@
   width: max(92px, calc(var(--u) * 140));
   height: max(30px, calc(var(--u) * 42));
   padding: 0 10px 0 6px;
-  background: linear-gradient(180deg, rgba(14, 8, 5, 0.94), rgba(46, 31, 20, 0.94));
+  background: linear-gradient(
+    180deg,
+    rgba(14, 8, 5, 0.94),
+    rgba(46, 31, 20, 0.94)
+  );
   border: 1.5px solid var(--br);
   border-radius: 999px;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), 0 3px 8px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.7),
+    0 3px 8px rgba(0, 0, 0, 0.45);
   box-sizing: border-box;
 }
 
@@ -396,26 +427,111 @@
   pointer-events: none;
 }
 
-/* ---------- کارت خان ---------- */
+/* ---------- کارت خوان و سیستم قفل ---------- */
 .main-menu-container .khan-card {
   position: relative;
   z-index: 5;
   background: #1a0f09;
   border: max(2px, calc(var(--u) * 3)) solid var(--br-hi);
   border-radius: 6px;
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6), 0 10px 24px rgba(0, 0, 0, 0.6), inset 0 0 0 2px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.6),
+    0 10px 24px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.5);
   pointer-events: none;
 }
 
 .main-menu-container .khan-card-art {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   border-radius: 3px;
   background:
     radial-gradient(120% 70% at 50% 100%, rgba(20, 8, 4, 0.7), transparent 60%),
     linear-gradient(180deg, #5d7ea6 0%, #b8a07a 52%, #4a3320 100%);
   background-size: cover;
   background-position: center;
+}
+
+.khan-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.khan-card.is-locked .khan-card-img {
+  opacity: 0.42;
+}
+
+.khan-lock-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 6, 4, 0.45) 0%,
+    rgba(10, 6, 4, 0.82) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(4px, 1.4vw, 8px);
+  padding: clamp(6px, 2vw, 10px);
+  text-align: center;
+  min-width: 0;
+}
+
+.khan-lock-badge {
+  flex-shrink: 0;
+  width: var(--khan-lock-badge);
+  height: var(--khan-lock-badge);
+  border-radius: 50%;
+  background: rgba(24, 15, 8, 0.88);
+  border: 2px solid #d4af37;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.khan-lock-badge svg {
+  width: 50%;
+  height: 50%;
+}
+
+.khan-lock-text {
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--khan-lock-font);
+  font-weight: 800;
+  color: #f3dfb6;
+  background: rgba(0, 0, 0, 0.62);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 3px clamp(6px, 2vw, 9px);
+  border-radius: 999px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.khan-locked-pill {
+  font-size: var(--khan-pill-font);
+  font-weight: 800;
+  color: #cbb68f;
+  white-space: nowrap;
+}
+
+.khan-card-title,
+.khan-card-name {
+  text-align: center;
+  max-width: 100%;
+  min-width: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .main-menu-container .khan-card-title {
@@ -425,17 +541,24 @@
   z-index: 2;
   transform: translateX(-50%);
   min-width: 58%;
-  padding: max(2px, calc(var(--u) * 5)) max(10px, calc(var(--u) * 24));
-  text-align: center;
+  padding: 2px clamp(10px, 3vw, 16px);
   white-space: nowrap;
-  font-weight: 900;
-  font-size: max(13px, calc(var(--u) * 32));
-  color: #f6e4b0;
-  text-shadow: 0 1px 2px #000;
-  background: linear-gradient(180deg, #2c1c12, #110906);
-  border: 1.5px solid var(--br-hi);
-  border-radius: 4px 4px 12px 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  font-weight: 800;
+  font-size: clamp(0.66rem, 2.4vw, 0.8rem);
+  letter-spacing: 0.3px;
+  line-height: 1.5;
+  color: #ffe9a8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+  background: linear-gradient(
+    180deg,
+    rgba(60, 36, 18, 0.95) 0%,
+    rgba(29, 16, 7, 0.95) 100%
+  );
+  border: 1.5px solid #d4af37;
+  border-radius: 999px;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 233, 168, 0.25);
 }
 
 .main-menu-container .khan-card-name {
@@ -444,11 +567,23 @@
   left: 0;
   right: 0;
   z-index: 2;
-  text-align: center;
-  font-weight: 800;
-  font-size: max(12px, calc(var(--u) * 26));
-  color: #fff;
-  text-shadow: 0 2px 4px #000, 0 0 12px rgba(0, 0, 0, 0.9);
+  padding: 0 clamp(6px, 2vw, 10px);
+  font-weight: 900;
+  font-size: clamp(0.78rem, 3vw, 1rem);
+  line-height: 1.4;
+  color: #fff3d0;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.9),
+    0 0 10px rgba(212, 175, 55, 0.25);
+}
+
+.khan-card.is-locked .khan-card-title,
+.khan-card.is-locked .khan-card-name {
+  opacity: 0.8;
+}
+
+.khan-card.is-locked .khan-card-name {
+  color: #d9c8a3;
 }
 
 .main-menu-container .khan-card-stars {
@@ -458,80 +593,144 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+  gap: 4px;
   direction: ltr;
   padding: 2px max(6px, calc(var(--u) * 12));
   font-weight: 800;
-  font-size: max(11px, calc(var(--u) * 26));
-  color: #f6e4b0;
+  font-size: clamp(0.7rem, 2.6vw, 0.85rem);
+  color: #ffd966;
   background: rgba(15, 9, 6, 0.85);
   border: 1px solid rgba(214, 170, 90, 0.5);
   border-radius: 6px;
 }
 
 .main-menu-container .khan-card-stars svg {
-  width: max(13px, calc(var(--u) * 26));
-  height: max(13px, calc(var(--u) * 26));
+  width: clamp(14px, 4vw, 18px);
+  height: clamp(14px, 4vw, 18px);
 }
 
-/* ---------- فلش‌ها و نقطه‌های خان ---------- */
+/* ---------- فلش‌ها و نقطه‌های خوان ---------- */
 .main-menu-container .khan-pager {
   position: relative;
   z-index: 5;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: clamp(6px, 2vw, 12px);
   direction: rtl;
-  padding: 0 max(4px, calc(var(--u) * 10));
+  padding: 4px 6px;
   background: rgba(15, 9, 6, 0.8);
   border: 1px solid rgba(154, 116, 64, 0.65);
   border-radius: 8px;
+  box-sizing: border-box;
 }
 
-.main-menu-container .khan-arrow {
-  display: grid;
-  place-items: center;
-  width: max(28px, calc(var(--u) * 38));
-  height: max(28px, calc(var(--u) * 38));
-  padding: 0;
-  color: var(--br-hi);
-  background: none;
-  border: 0;
-}
-
-.main-menu-container .khan-arrow svg {
-  width: 62%;
-  height: 62%;
-}
-
-.main-menu-container .khan-arrow:active:not(:disabled) {
-  transform: scale(0.88);
-}
-
-.main-menu-container .khan-arrow:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-.main-menu-container .khan-dots {
-  display: flex;
+.khan-pager .khan-arrow {
+  flex: 0 0 auto;
+  width: var(--khan-arrow-size);
+  height: var(--khan-arrow-size);
+  display: inline-flex;
   align-items: center;
-  gap: max(6px, calc(var(--u) * 14));
+  justify-content: center;
+  padding: 0;
+  background: linear-gradient(180deg, #3c2412 0%, #1d1007 100%);
+  border: 1.5px solid #d4af37;
+  color: #ffd966;
+  border-radius: 8px;
+  transition:
+    transform 0.1s ease,
+    opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
-.main-menu-container .khan-dot {
-  width: max(7px, calc(var(--u) * 14));
-  height: max(7px, calc(var(--u) * 14));
-  background: #3a2a1c;
-  border: 1px solid #7a5a2c;
+.khan-pager .khan-arrow svg {
+  width: 55%;
+  height: 55%;
+}
+
+.khan-pager .khan-arrow:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.khan-pager .khan-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.khan-dots {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(4px, 1.4vw, 7px);
+}
+
+.khan-dots .khan-dot {
+  flex: 0 0 auto;
+  width: var(--khan-dot-size);
+  height: var(--khan-dot-size);
   border-radius: 50%;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  padding: 0;
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  background: rgba(212, 175, 55, 0.32);
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  position: relative;
 }
 
-.main-menu-container .khan-dot.is-active {
-  background: var(--sh-gold, #ffd700);
-  border-color: var(--sh-gold-soft, #fff3b0);
+.khan-dots .khan-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px -3px;
+}
+
+.khan-dots .khan-dot.is-locked {
+  background: rgba(120, 108, 92, 0.35);
+  border-color: rgba(145, 130, 110, 0.5);
+}
+
+.khan-dots .khan-dot.is-active {
+  background: #ffd700;
+  border-color: #fff3b0;
   box-shadow: 0 0 6px rgba(255, 215, 0, 0.85);
+  transform: scale(1.25);
+}
+
+/* دکمه آغاز رزم در حالت قفل */
+.battle-start-btn.is-khan-locked {
+  opacity: 0.72;
+  filter: grayscale(0.55);
+}
+
+.battle-start-btn.is-khan-locked .battle-btn-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.battle-start-btn.is-khan-locked .battle-main-title {
+  display: block;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(0.72rem, 2.8vw, 0.95rem);
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 /* ---------- پیام «به‌زودی» ---------- */
@@ -559,13 +758,11 @@
     opacity: 0;
     transform: translate(-50%, 8px);
   }
-
   12%,
   85% {
     opacity: 1;
     transform: translate(-50%, 0);
   }
-
   100% {
     opacity: 0;
     transform: translate(-50%, -6px);
@@ -573,7 +770,7 @@
 }
 
 /* =====================================================
-   ۳) چیدمان افقی (طرح مرجع)
+   ۳) چیدمان افقی (Landscape)
    ===================================================== */
 @media (orientation: landscape) {
   .main-menu-container .player-profile {
@@ -662,7 +859,26 @@
   }
 }
 
-/* گوشی‌های خیلی کوتاه در حالت افقی */
+@media (orientation: landscape) and (max-height: 480px) {
+  :root {
+    --khan-lock-badge: 30px;
+    --khan-arrow-size: 28px;
+  }
+
+  .khan-lock-overlay {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .main-menu-container .khan-card-title {
+    font-size: 0.62rem;
+  }
+
+  .main-menu-container .khan-card-name {
+    font-size: 0.72rem;
+  }
+}
+
 @media (orientation: landscape) and (max-height: 340px) {
   .main-menu-container .side-menu :is(.nav-tile, .sub-action-btn) {
     height: 44px;
@@ -674,7 +890,7 @@
 }
 
 /* =====================================================
-   ۴) چیدمان عمودی: همه زیر هم، قابل اسکرول
+   ۴) چیدمان عمودی (Portrait)
    ===================================================== */
 @media (orientation: portrait) {
   .main-menu-container {
@@ -684,7 +900,10 @@
     gap: 8px;
     padding-top: calc(var(--sh-safe-t) + 10px);
     padding-bottom: calc(var(--sh-safe-b) + 10px);
-    padding-inline: max(calc(var(--sh-safe-l) + 10px), calc((100vw - 640px) / 2));
+    padding-inline: max(
+      calc(var(--sh-safe-l) + 10px),
+      calc((100vw - 640px) / 2)
+    );
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -701,12 +920,10 @@
     order: 2;
     flex: 0 0 auto;
   }
-
   .main-menu-container .game-title-block {
     order: 3;
     flex: 0 0 auto;
   }
-
   .main-menu-container .side-menu {
     order: 4;
     flex: 0 0 auto;
@@ -768,20 +985,29 @@
     top: -16px;
     font-size: 14px;
   }
-
   .main-menu-container .khan-card-name {
     top: 18px;
     font-size: 13px;
   }
-
   .main-menu-container .menu-toast {
     bottom: calc(var(--sh-safe-b) + 90px);
   }
 }
 
+@media (max-width: 360px) {
+  :root {
+    --khan-arrow-size: 26px;
+    --khan-dot-size: 6px;
+  }
+
+  .khan-lock-overlay {
+    gap: 4px;
+    padding: 6px;
+  }
+}
+
 /* =====================================================
-   ۵) پایه مشترک مودال‌های عمومی (هدیه، تماشای تبلیغ و ...)
-   هماهنگ با تم برنزی-طلایی EquipmentModal
+   ۵) پایه مشترک مودال‌های عمومی
    ===================================================== */
 .rpg-modal-overlay {
   position: fixed;
@@ -790,8 +1016,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding:
-    max(12px, var(--sh-safe-t)) max(12px, var(--sh-safe-r)) max(12px, var(--sh-safe-b)) max(12px, var(--sh-safe-l));
+  padding: max(12px, var(--sh-safe-t)) max(12px, var(--sh-safe-r))
+    max(12px, var(--sh-safe-b)) max(12px, var(--sh-safe-l));
   background: rgba(6, 8, 14, 0.8);
   backdrop-filter: blur(6px);
   direction: rtl;
@@ -823,7 +1049,6 @@
     transform: scale(0.95);
     opacity: 0;
   }
-
   to {
     transform: scale(1);
     opacity: 1;
@@ -838,7 +1063,11 @@
   gap: 10px;
   padding: 14px 18px;
   margin: 0;
-  background: linear-gradient(90deg, rgba(168, 92, 22, 0.28), rgba(40, 24, 14, 0.85));
+  background: linear-gradient(
+    90deg,
+    rgba(168, 92, 22, 0.28),
+    rgba(40, 24, 14, 0.85)
+  );
   border-bottom: 1px solid rgba(235, 179, 68, 0.35);
 }
 
@@ -866,7 +1095,9 @@
   border-radius: 10px;
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -874,7 +1105,6 @@
   background: rgba(220, 38, 38, 0.75);
   transform: scale(1.05);
 }
-
 .rpg-close-btn:active {
   transform: scale(0.94);
 }
@@ -920,11 +1150,17 @@
   align-items: center;
   gap: 14px;
   padding: 14px;
-  background: linear-gradient(135deg, rgba(48, 33, 24, 0.92), rgba(26, 20, 18, 0.95));
+  background: linear-gradient(
+    135deg,
+    rgba(48, 33, 24, 0.92),
+    rgba(26, 20, 18, 0.95)
+  );
   border: 1px solid rgba(235, 179, 68, 0.32);
   border-radius: 16px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .shop-item-card:hover {
@@ -940,7 +1176,11 @@
   width: 68px;
   height: 68px;
   font-size: 2rem;
-  background: radial-gradient(circle at center, rgba(255, 196, 70, 0.24) 0%, rgba(16, 12, 10, 0.95) 75%);
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 196, 70, 0.24) 0%,
+    rgba(16, 12, 10, 0.95) 75%
+  );
   border: 2px solid rgba(245, 191, 78, 0.55);
   border-radius: 15px;
   box-shadow:
@@ -962,7 +1202,6 @@
   flex: 1;
   min-width: 0;
 }
-
 .shop-item-title {
   font-size: 1rem;
   font-weight: 800;
@@ -1004,7 +1243,9 @@
   box-shadow: 0 6px 14px rgba(199, 123, 18, 0.35);
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 0.15s ease, filter 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -1013,12 +1254,10 @@
   font-weight: 800;
   opacity: 0.9;
 }
-
 .rpg-buy-btn:hover:not(.disabled, :disabled) {
   transform: translateY(-1px);
   filter: brightness(1.08);
 }
-
 .rpg-buy-btn:active:not(.disabled, :disabled) {
   transform: scale(0.97);
 }
@@ -1037,35 +1276,29 @@
     max-height: 94dvh;
     border-radius: 16px;
   }
-
   .rpg-modal-header {
     padding: 9px 14px;
   }
-
   .rpg-alert {
     margin: 8px 12px 0;
     padding: 6px 10px;
     font-size: 0.78rem;
   }
-
   .rpg-modal-body {
     padding: 10px 12px;
     gap: 10px;
   }
-
   .shop-item-card {
     padding: 10px;
     gap: 10px;
     border-radius: 13px;
   }
-
   .shop-item-icon {
     width: 52px;
     height: 52px;
     font-size: 1.55rem;
     border-radius: 11px;
   }
-
   .rpg-buy-btn {
     min-width: 82px;
     padding: 7px 10px;
@@ -1078,27 +1311,22 @@
   .rpg-modal-header {
     padding: 12px 14px;
   }
-
   .rpg-modal-header :is(h4, h5) {
     font-size: 0.98rem;
   }
-
   .rpg-modal-body {
     padding: 12px;
     gap: 10px;
   }
-
   .shop-item-card {
     gap: 10px;
     padding: 11px;
   }
-
   .shop-item-icon {
     width: 56px;
     height: 56px;
     font-size: 1.7rem;
   }
-
   .rpg-buy-btn {
     min-width: 84px;
     padding: 8px 10px;
@@ -1107,7 +1335,7 @@
 }
 
 /* =====================================================
-   ۶) میدان نبرد و کنترل‌های لمسی
+   ۶) میدان نبرد و کنترل‌های لمسی (حالت پایه)
    ===================================================== */
 .battle-screen-wrapper {
   position: fixed;
@@ -1141,7 +1369,11 @@
 .hud-fighter-box {
   width: clamp(150px, 28vw, 280px);
   padding: 8px 12px;
-  background: linear-gradient(165deg, rgba(36, 25, 19, 0.92), rgba(15, 13, 14, 0.94));
+  background: linear-gradient(
+    165deg,
+    rgba(36, 25, 19, 0.92),
+    rgba(15, 13, 14, 0.94)
+  );
   border: 2px solid rgba(235, 179, 68, 0.65);
   border-radius: 14px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
@@ -1161,11 +1393,9 @@
   height: 100%;
   transition: width 0.2s ease;
 }
-
 .rostam-hp {
   background: linear-gradient(90deg, #22c55e, #16a34a);
 }
-
 .boss-hp {
   background: linear-gradient(90deg, #ef4444, #b91c1c);
 }
@@ -1175,7 +1405,11 @@
   font-size: 0.8rem;
   font-weight: bold;
   color: #bbf7d0;
-  background: linear-gradient(180deg, rgba(22, 163, 74, 0.35) 0%, rgba(16, 85, 44, 0.7) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(22, 163, 74, 0.35) 0%,
+    rgba(16, 85, 44, 0.7) 100%
+  );
   border: 1px solid rgba(74, 222, 128, 0.65);
   border-radius: 8px;
   cursor: pointer;
@@ -1189,7 +1423,11 @@
 
 .hud-khan-banner {
   padding: 6px clamp(10px, 2vw, 20px);
-  background: linear-gradient(165deg, rgba(36, 25, 19, 0.92), rgba(15, 13, 14, 0.95));
+  background: linear-gradient(
+    165deg,
+    rgba(36, 25, 19, 0.92),
+    rgba(15, 13, 14, 0.95)
+  );
   border: 2px solid rgba(235, 179, 68, 0.65);
   border-radius: 14px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
@@ -1201,7 +1439,6 @@
   font-weight: 900;
   color: #ffd66b;
 }
-
 .khan-banner-sub {
   font-size: 0.78rem;
   color: #d6c7ae;
@@ -1247,10 +1484,16 @@
   font-size: clamp(1.1rem, 3vmin, 1.4rem);
   font-weight: 900;
   color: #ffd66b;
-  background: linear-gradient(165deg, rgba(48, 33, 24, 0.92) 0%, rgba(18, 14, 13, 0.96) 100%);
+  background: linear-gradient(
+    165deg,
+    rgba(48, 33, 24, 0.92) 0%,
+    rgba(18, 14, 13, 0.96) 100%
+  );
   border: 2px solid rgba(235, 179, 68, 0.65);
   border-radius: 18px;
-  box-shadow: 0 5px 0 #5c3d0c, 0 8px 16px rgba(0, 0, 0, 0.8);
+  box-shadow:
+    0 5px 0 #5c3d0c,
+    0 8px 16px rgba(0, 0, 0, 0.8);
   cursor: pointer;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
@@ -1273,7 +1516,9 @@
   color: #ffe08a;
   background: linear-gradient(180deg, #b91c1c 0%, #6b1111 100%);
   border-color: #ffd66b;
-  box-shadow: 0 5px 0 #4a0909, 0 8px 20px rgba(0, 0, 0, 0.85);
+  box-shadow:
+    0 5px 0 #4a0909,
+    0 8px 20px rgba(0, 0, 0, 0.85);
 }
 
 @media (orientation: portrait) {
@@ -1281,7 +1526,6 @@
     flex-wrap: wrap;
     justify-content: center;
   }
-
   .hud-fighter-box {
     flex: 1 1 40%;
     width: auto;
@@ -1290,349 +1534,318 @@
 }
 
 /* =====================================================
-   ۷) کاهش حرکت
+   ۷) استایل میدان نبرد جدید (جوی‌استیک و HUD مرجع)
+   ===================================================== */
+.ref-battle-wrapper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  overflow: hidden;
+  user-select: none;
+  direction: ltr;
+}
+
+.ref-top-hud {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 150;
+  pointer-events: none;
+}
+
+.ref-player-status {
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.ref-avatar-circle {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 4px solid #d4af37;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.7),
+    inset 0 0 8px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  background: #3b2313;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.ref-bars-column {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-left: -12px;
+  z-index: 1;
+}
+
+.ref-hp-bar-outer {
+  width: 175px;
+  height: 24px;
+  background: #2b2623;
+  border: 2.5px solid #c59b27;
+  border-radius: 0 12px 12px 0;
+  padding: 2px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.ref-hp-bar-fill {
+  height: 100%;
+  background: linear-gradient(180deg, #e63929 0%, #9e1b1b 100%);
+  border-radius: 0 8px 8px 0;
+  transition: width 0.2s ease;
+}
+
+.ref-level-badge {
+  width: 76px;
+  background: linear-gradient(180deg, #33291f 0%, #1c150e 100%);
+  border: 2px solid #b88b28;
+  border-radius: 0 10px 10px 0;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 2px 0;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.ref-currency-group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 6px;
+  pointer-events: auto;
+}
+
+.ref-currency-pill {
+  display: flex;
+  align-items: center;
+  background: rgba(24, 20, 16, 0.88);
+  border: 2px solid #c59b27;
+  border-radius: 30px;
+  height: 36px;
+  padding: 0 4px 0 0;
+  min-width: 128px;
+  justify-content: space-between;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.ref-currency-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.05rem;
+  margin-left: -4px;
+}
+
+.gold-coin-icon {
+  background: radial-gradient(circle, #ffe885 0%, #d4af37 70%, #996d00 100%);
+  border: 2px solid #fff5c0;
+  color: #5c3a00;
+  font-weight: 900;
+}
+
+.blue-gem-icon {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+}
+
+.ref-currency-val {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.98rem;
+  padding: 0 8px;
+}
+
+.ref-currency-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #c99e32 0%, #7a5813 100%);
+  border: 1.5px solid #ffe885;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 1.1rem;
+  line-height: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ref-pause-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(58, 45, 32, 0.9) 0%,
+    rgba(26, 19, 13, 0.95) 100%
+  );
+  border: 3px solid #c59b27;
+  color: #fff3d1;
+  font-size: 1.15rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+}
+
+.ref-bottom-controls {
+  position: absolute;
+  bottom: 20px;
+  left: 26px;
+  right: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 150;
+  pointer-events: none;
+}
+
+.ref-joystick-pad {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(60, 48, 36, 0.45) 0%,
+    rgba(28, 22, 16, 0.68) 100%
+  );
+  border: 3px solid rgba(197, 155, 39, 0.75);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.ref-joystick-knob {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #8c765c 0%, #524334 100%);
+  border: 2.5px solid #c59b27;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+.joy-arrow {
+  position: absolute;
+  color: rgba(230, 195, 110, 0.75);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+.joy-arrow.up {
+  top: 8px;
+}
+.joy-arrow.down {
+  bottom: 8px;
+}
+.joy-arrow.left {
+  left: 10px;
+}
+.joy-arrow.right {
+  right: 10px;
+}
+
+.joy-hit-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+.joy-hit-zone.zone-left {
+  left: 0;
+  border-radius: 75px 0 0 75px;
+}
+.joy-hit-zone.zone-right {
+  right: 0;
+  border-radius: 0 75px 75px 0;
+}
+.joy-hit-zone:active {
+  background: rgba(255, 215, 0, 0.12);
+}
+
+.ref-action-cluster {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  pointer-events: auto;
+}
+
+.ref-right-sub-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ref-round-action {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(52, 40, 28, 0.88) 0%,
+    rgba(22, 16, 10, 0.94) 100%
+  );
+  border: 3px solid #c59b27;
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.75),
+    inset 0 0 8px rgba(197, 155, 39, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.1s ease;
+}
+
+.ref-round-action:active,
+.ref-round-action.active-shield {
+  transform: scale(0.92);
+  border-color: #ffe885;
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.5);
+}
+
+.btn-attack-sword {
+  width: 92px;
+  height: 92px;
+}
+.btn-jump-run,
+.btn-shield-def {
+  width: 68px;
+  height: 68px;
+}
+
+/* =====================================================
+   ۸) کاهش حرکت
    ===================================================== */
 @media (prefers-reduced-motion: reduce) {
   .main-menu-container button,
   .main-menu-container .notif-dot,
   .main-menu-container .menu-toast,
-  .rpg-modal-box {
-    transition: none;
-    animation: none;
-  }
-}
-
-/* =====================================================
-   بخش خوان‌ها: نسخهٔ نهایی و یکپارچه
-   ===================================================== */
-
-:root {
-  --khan-lock-badge: clamp(32px, 9vw, 46px);
-  --khan-lock-font: clamp(0.6rem, 2.3vw, 0.74rem);
-  --khan-pill-font: clamp(0.62rem, 2.3vw, 0.76rem);
-  --khan-arrow-size: clamp(24px, 6.5vw, 32px);
-  --khan-dot-size: clamp(6px, 1.7vw, 8px);
-}
-
-/* ---------- قاب تصویر خوان ---------- */
-.khan-card-art {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  min-height: 0;
-  background: radial-gradient(circle at center, #3b2615 0%, #150d07 100%);
-  border-bottom: 1.5px solid rgba(212, 175, 55, 0.4);
-}
-
-.khan-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-  user-select: none;
-  -webkit-user-drag: none;
-  pointer-events: none;
-}
-
-.khan-card.is-locked .khan-card-img {
-  opacity: 0.42;
-}
-
-/* ---------- لایهٔ قفل ---------- */
-.khan-lock-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(10, 6, 4, 0.45) 0%, rgba(10, 6, 4, 0.82) 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(4px, 1.4vw, 8px);
-  padding: clamp(6px, 2vw, 10px);
-  text-align: center;
-  min-width: 0;
-}
-
-.khan-lock-badge {
-  flex-shrink: 0;
-  width: var(--khan-lock-badge);
-  height: var(--khan-lock-badge);
-  border-radius: 50%;
-  background: rgba(24, 15, 8, 0.88);
-  border: 2px solid #d4af37;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.khan-lock-badge svg {
-  width: 50%;
-  height: 50%;
-}
-
-.khan-lock-text {
-  min-width: 0;
-  max-width: 100%;
-  font-size: var(--khan-lock-font);
-  font-weight: 800;
-  color: #f3dfb6;
-  background: rgba(0, 0, 0, 0.62);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  padding: 3px clamp(6px, 2vw, 9px);
-  border-radius: 999px;
-  line-height: 1.4;
-  text-wrap: balance;
-}
-
-.khan-locked-pill {
-  font-size: var(--khan-pill-font);
-  font-weight: 800;
-  color: #cbb68f;
-  white-space: nowrap;
-}
-
-/* ---------- فلش‌ها و نقطه‌ها ---------- */
-.khan-pager {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(6px, 2vw, 12px);
-  width: 100%;
-  padding: 6px 4px;
-  box-sizing: border-box;
-}
-
-.khan-pager .khan-arrow {
-  flex: 0 0 auto;
-  width: var(--khan-arrow-size) !important;
-  height: var(--khan-arrow-size) !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 !important;
-  background: linear-gradient(180deg, #3c2412 0%, #1d1007 100%);
-  border: 1.5px solid #d4af37;
-  color: #ffd966;
-  border-radius: 8px;
-  transition: transform 0.1s ease, opacity 0.15s ease;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-
-.khan-pager .khan-arrow svg {
-  width: 55%;
-  height: 55%;
-}
-
-.khan-pager .khan-arrow:active:not(:disabled) {
-  transform: scale(0.9);
-}
-
-.khan-pager .khan-arrow:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-.khan-dots {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(4px, 1.4vw, 7px);
-}
-
-.khan-dots .khan-dot {
-  flex: 0 0 auto;
-  width: var(--khan-dot-size) !important;
-  height: var(--khan-dot-size) !important;
-  border-radius: 50%;
-  padding: 0;
-  border: 1px solid rgba(212, 175, 55, 0.65);
-  background: rgba(212, 175, 55, 0.32);
-  cursor: pointer;
-  transition: transform 0.18s ease, background-color 0.18s ease;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  position: relative;
-}
-
-/* ناحیهٔ لمس بزرگ‌تر بدون تغییر ظاهر */
-.khan-dots .khan-dot::after {
-  content: "";
-  position: absolute;
-  inset: -6px -3px;
-}
-
-.khan-dots .khan-dot.is-locked {
-  background: rgba(120, 108, 92, 0.35);
-  border-color: rgba(145, 130, 110, 0.5);
-}
-
-.khan-dots .khan-dot.is-active {
-  background: #ffd700;
-  border-color: #fff3b0;
-  transform: scale(1.25);
-}
-
-/* ---------- دکمهٔ آغاز رزم در حالت قفل ---------- */
-.battle-start-btn {
-  position: relative;
-}
-
-.battle-start-btn.is-khan-locked {
-  opacity: 0.72;
-  filter: grayscale(0.55);
-}
-
-.battle-start-btn.is-khan-locked .battle-btn-text {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 0;
-  padding: 0;
-  margin: 0;
-}
-
-.battle-start-btn.is-khan-locked .battle-main-title {
-  display: block;
-  width: 100%;
-  text-align: center;
-  font-size: clamp(0.72rem, 2.8vw, 0.95rem) !important;
-  line-height: 1.1 !important;
-  white-space: nowrap;
-}
-
-.battle-start-btn.is-khan-locked .battle-sub-title {
-  display: none;
-}
-
-/* ---------- موبایل خیلی کوچک ---------- */
-@media (max-width: 360px) {
-  :root {
-    --khan-arrow-size: 26px;
-    --khan-dot-size: 6px;
-  }
-
-  .khan-lock-overlay {
-    gap: 4px;
-    padding: 6px;
-  }
-}
-
-/* ---------- landscape با ارتفاع کم ---------- */
-@media (max-height: 480px) and (orientation: landscape) {
-  :root {
-    --khan-lock-badge: 30px;
-    --khan-arrow-size: 28px;
-  }
-
-  .khan-lock-overlay {
-    flex-direction: row;
-    gap: 8px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
+  .rpg-modal-box,
   .khan-pager .khan-arrow,
   .khan-dots .khan-dot {
     transition: none;
+    animation: none;
   }
-}
-
-/* =====================================================
-   نوشته‌های خوان: «خوان اول» + نام خوان
-   ===================================================== */
-
-.khan-card-title,
-.khan-card-name {
-  text-align: center;
-  max-width: 100%;
-  min-width: 0;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-
-/* «خوان اول» - برچسب طلایی کوچک */
-.khan-card-title {
-  display: block !important;
-  align-self: center;
-  margin: clamp(4px, 1.4vw, 8px) auto 2px;
-  padding: 2px clamp(10px, 3vw, 16px);
-  font-size: clamp(0.66rem, 2.4vw, 0.8rem);
-  font-weight: 800;
-  letter-spacing: 0.3px;
-  line-height: 1.5;
-  color: #ffe9a8;
-  background: linear-gradient(180deg, rgba(60, 36, 18, 0.95) 0%, rgba(29, 16, 7, 0.95) 100%);
-  border: 1.5px solid #d4af37;
-  border-radius: 999px;
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 233, 168, 0.25);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
-}
-
-/* نام خوان - «چشمه جادو» */
-.khan-card-name {
-  margin: 2px 0 clamp(4px, 1.4vw, 8px);
-  padding: 0 clamp(6px, 2vw, 10px);
-  font-size: clamp(0.78rem, 3vw, 1rem);
-  font-weight: 900;
-  line-height: 1.4;
-  color: #fff3d0;
-  text-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.9),
-    0 0 10px rgba(212, 175, 55, 0.25);
-}
-
-/* در حالت قفل کمی کم‌رنگ‌تر */
-.khan-card.is-locked .khan-card-title,
-.khan-card.is-locked .khan-card-name {
-  opacity: 0.8;
-}
-
-.khan-card.is-locked .khan-card-name {
-  color: #d9c8a3;
-}
-
-/* ستارهٔ پایین کارت */
-.khan-card-stars {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  font-size: clamp(0.7rem, 2.6vw, 0.85rem);
-  font-weight: 800;
-  color: #ffd966;
-}
-
-.khan-card-stars svg {
-  width: clamp(14px, 4vw, 18px);
-  height: clamp(14px, 4vw, 18px);
-}
-
-/* landscape با ارتفاع کم */
-@media (max-height: 480px) and (orientation: landscape) {
-  .khan-card-title {
-    font-size: 0.62rem;
-    margin-top: 2px;
-  }
-
-  .khan-card-name {
-    font-size: 0.72rem;
-    margin-bottom: 2px;
-  }
-}
-
-.main-menu-container .side-menu .nav-tile .notif-dot {
-  top: 4px;
-  right: 6px;
 }
