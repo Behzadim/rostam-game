@@ -1,16 +1,92 @@
-# React + Vite
+# ⚔️ Rostam — A 2D Shahnameh-Inspired Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A 2D action-adventure game inspired by **Shahnameh**, the legendary Persian epic written by Ferdowsi.
 
-Currently, two official plugins are available:
+Rostam is an ongoing game development project that brings Persian mythology and legendary heroes into a dark fantasy 2D world.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The project is being developed with React and Phaser, with a focus on creating an engaging gameplay experience and a distinctive visual atmosphere.
 
-## React Compiler
+## 🎮 About The Project
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Rostam aims to bring the legendary stories of Persian mythology into an interactive gaming experience.
 
-## Expanding the Oxlint configuration
+The game is currently under active development. New environments, gameplay mechanics, characters, and visual elements are being developed progressively.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| JavaScript | Core programming language |
+| React | UI development |
+| Phaser 4 | 2D game engine |
+| Vite | Development and build tooling |
+| Zustand | State management |
+| Howler.js | Audio management |
+| Framer Motion | UI animations |
+
+## ✨ Project Goals
+
+- Create a 2D game inspired by Persian mythology.
+- Introduce legendary characters from Shahnameh.
+- Build atmospheric environments with a dark fantasy art direction.
+- Develop engaging gameplay mechanics.
+- Optimize the experience for mobile devices.
+
+## 🚧 Development Status
+
+**Currently in Development**
+
+This project is actively being developed. Features, gameplay systems, and environments are subject to change as development progresses.
+
+## 💻 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Behzadim/rostam-game.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd rostam-game
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+### Build
+
+To create a production build:
+
+```bash
+npm run build
+```
+
+## 👨‍💻 Developer
+
+**M.Beh (Behzadim)**
+
+Full-Stack Developer
+
+GitHub: [@Behzadim](https://github.com/Behzadim)
+
+---
+
+*Inspired by Persian mythology. Built with code and creativity.*
