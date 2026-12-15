@@ -4,7 +4,7 @@ A 2D action-adventure game inspired by **Shahnameh**, the legendary Persian epic
 
 Rostam is an ongoing game development project that brings Persian mythology and legendary heroes into a dark fantasy 2D world.
 
-The project is being developed with React and Phaser, with a focus on creating an engaging gameplay experience and a distinctive visual atmosphere.
+The project is being developed with React and Phaser, focusing on engaging gameplay and a distinctive visual atmosphere.
 
 ## 🎮 About The Project
 
@@ -14,15 +14,15 @@ The game is currently under active development. New environments, gameplay mecha
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| JavaScript | Core programming language |
-| React | UI development |
-| Phaser 4 | 2D game engine |
-| Vite | Development and build tooling |
-| Zustand | State management |
-| Howler.js | Audio management |
-| Framer Motion | UI animations |
+| Technology    | Purpose                       |
+| ------------- | ----------------------------- |
+| JavaScript    | Core programming language     |
+| React         | UI development                |
+| Phaser 4      | 2D game engine                |
+| Vite          | Development and build tooling |
+| Zustand       | State management              |
+| Howler.js     | Audio management              |
+| Framer Motion | UI animations                 |
 
 ## ✨ Project Goals
 
@@ -37,6 +37,12 @@ The game is currently under active development. New environments, gameplay mecha
 **Currently in Development**
 
 This project is actively being developed. Features, gameplay systems, and environments are subject to change as development progresses.
+
+## 🖼️ Screenshots
+
+Screenshots and gameplay previews will be added as development progresses.
+
+\<!-- Add screenshots here using: ![Gameplay Screenshot]\(path/to/image.png) -->
 
 ## 💻 Getting Started
 
@@ -81,16 +87,14 @@ npm run build
 
 ## 👨‍💻 Developers
 
-**M.Beh (Behzadim)** — Full-Stack Developer  
+**M.Beh (Behzadim)**
 GitHub: [@Behzadim](https://github.com/Behzadim)
 
-**Farzad Rezaee** — Game Developer  
+**Farzad Rezaee**
 GitHub: [@farzadrezaee06](https://github.com/farzadrezaee06)
 
 ---
 
 *Developed collaboratively with passion and creativity.*
-
----
 
 *Inspired by Persian mythology. Built with code and creativity.*
